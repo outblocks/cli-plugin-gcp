@@ -1,5 +1,13 @@
 # Outblocks GCP Plugin Changelog
 
+## [v0.1.131](https://github.com/outblocks/cli-plugin-gcp/compare/v0.1.130...v0.1.131)
+
+> 2026-12-24
+
+### FEATURES
+
+[`18bcb41`](https://github.com/outblocks/cli-plugin-gcp/commit/18bcb412cf911fda1ee8e1c426919b4700f7acb5) cloud run ingress option for service apps
+
 ## [v0.1.130](https://github.com/outblocks/cli-plugin-gcp/compare/v0.1.129...v0.1.130)
 
 > 2026-03-12
