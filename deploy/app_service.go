@@ -67,6 +67,7 @@ type ServiceAppDeployOptions struct {
 	ExecutionEnvironment string `json:"execution_environment" default:"gen1"`
 	CPUThrottling        *bool  `json:"cpu_throttling" default:"true"`
 	StartupCPUBoost      *bool  `json:"startup_cpu_boost" default:"false"`
+	Ingress              string `json:"ingress"` // options: all, internal, internal-and-cloud-load-balancing
 	ServiceAccountName   string `json:"service_account_name"`
 	EgressNetwork        string `json:"egress_network"`
 	EgressSubnet         string `json:"egress_subnet"`
@@ -107,6 +108,13 @@ func NewServiceAppDeployOptions(in map[string]any) (*ServiceAppDeployOptions, er
 		o.MinScale = o.MaxScale
 	}
 
+	// Default only when not set at all, an empty value should not silently allow all traffic.
+	if _, ok := in["ingress"]; !ok && o.Ingress == "" {
+		o.Ingress = "all"
+	}
+
+	ingressError := "must be one of: all, internal, internal-and-cloud-load-balancing"
+
 	return o, validation.ValidateStruct(o,
 		validation.Field(&o.CPULimit, validation.In(1.0, 2.0, 4.0, 6.0, 8.0)),
 		validation.Field(&o.MemoryLimit, validation.Min(128), validation.Max(32768)),
@@ -114,6 +122,10 @@ func NewServiceAppDeployOptions(in map[string]any) (*ServiceAppDeployOptions, er
 		validation.Field(&o.MaxScale, validation.Min(1), validation.Max(20_000)),
 		validation.Field(&o.Timeout, validation.Min(1), validation.Max(3600)),
 		validation.Field(&o.ContainerConcurrency, validation.Min(1), validation.Max(1000)),
+		validation.Field(&o.Ingress,
+			validation.Required.Error(ingressError),
+			validation.In("all", "internal", "internal-and-cloud-load-balancing").Error(ingressError),
+		),
 	)
 }
 
@@ -364,7 +376,7 @@ func (o *ServiceApp) Plan(ctx context.Context, pctx *config.PluginContext, r *re
 		TimeoutSeconds:       fields.Int(o.DeployOpts.Timeout),
 		Port:                 fields.Int(o.Props.Container.Port),
 		EnvVars:              fields.Map(envVars),
-		// Ingress
+		Ingress:              fields.String(o.DeployOpts.Ingress),
 		ExecutionEnvironment: fields.String(o.DeployOpts.ExecutionEnvironment),
 		CPUThrottling:        fields.Bool(*o.DeployOpts.CPUThrottling),
 		StartupCPUBoost:      fields.Bool(*o.DeployOpts.StartupCPUBoost),

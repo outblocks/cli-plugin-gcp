@@ -34,7 +34,7 @@ type CloudRun struct {
 	TimeoutSeconds       fields.IntInputField    `default:"300"`
 	Port                 fields.IntInputField    `default:"80"`
 	EnvVars              fields.MapInputField
-	Ingress              fields.StringInputField `default:"all"`  // options: internal-and-cloud-load-balancing
+	Ingress              fields.StringInputField `default:"all"`  // options: internal, internal-and-cloud-load-balancing
 	ExecutionEnvironment fields.StringInputField `default:"gen1"` // options: gen2
 	CPUThrottling        fields.BoolInputField   `default:"true"`
 	StartupCPUBoost      fields.BoolInputField   `default:"false"`
