@@ -1,5 +1,9 @@
 # Outblocks GCP Plugin Changelog
 
+## [v0.1.132](https://github.com/outblocks/cli-plugin-gcp/compare/v0.1.131...v0.1.132)
+
+> 2026-12-24
+
 ## [v0.1.131](https://github.com/outblocks/cli-plugin-gcp/compare/v0.1.130...v0.1.131)
 
 > 2026-12-24
